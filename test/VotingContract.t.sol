@@ -2,7 +2,7 @@
 pragma solidity ^0.8.26;
 
 import {Test} from "forge-std/Test.sol";
-import {VotingProposals} from "../src/VotingContract.sol";
+import {VotingProposals} from "../src/VotingProposals.sol";
 
 contract VotingProposalsTest is Test {
     VotingProposals public votingProposals;
@@ -20,8 +20,8 @@ contract VotingProposalsTest is Test {
         votingProposals.vote(VotingProposals.Opinion.For);
         assertEq(votingProposals.voteCount(), 1);
         assertEq(
-            votingProposals.opinions(address(this)),
-            VotingProposals.Opinion.For
+            uint256(votingProposals.opinions(address(this))),
+            uint256(VotingProposals.Opinion.For)
         );
     }
 
@@ -43,6 +43,6 @@ contract VotingProposalsTest is Test {
 
     function test_GetResult() public {
         votingProposals.vote(VotingProposals.Opinion.For);
-        assertEq(votingProposals.getResult(), 1);
+        assertEq(uint256(votingProposals.getResult()), 1);
     }
 }
